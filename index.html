@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyans Tools - Documentação Oficial</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-primary: #FF0000; /* Vermelho vibrante */
+            --color-secondary: #121212; /* Fundo escuro */
+            --color-text: #E0E0E0; /* Texto principal */
+            --color-text-light: #A0A0A0; /* Texto secundário */
+            --color-border: #333333; /* Borda sutil */
+            --color-highlight: rgba(255, 0, 0, 0.1); /* Destaque sutil */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--color-secondary);
+            color: var(--color-text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Novo estilo: Conteúdo centralizado, mas sem o "box" */
+        .content-wrapper {
+            max-width: 1000px; /* Largura máxima para o conteúdo */
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header/Hero Section */
+        header {
+            text-align: center;
+            padding: 60px 0;
+            border-bottom: 1px solid var(--color-border);
+            margin-bottom: 40px;
+        }
+
+        .logo-container {
+            margin-bottom: 20px;
+        }
+
+        .logo {
+            width: 80px;
+            height: auto;
+            filter: drop-shadow(0 0 5px var(--color-primary));
+        }
+
+        h1 {
+            font-size: 3em;
+            color: var(--color-primary);
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .status {
+            font-size: 1.1em;
+            color: var(--color-text-light);
+            font-weight: 400;
+        }
+
+        /* Section Styling */
+        section {
+            margin-bottom: 80px;
+        }
+
+        h2 {
+            font-size: 2em;
+            color: var(--color-text);
+            font-weight: 600;
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 10px;
+            text-align: center; /* Centralizando títulos para um visual mais limpo */
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: 0;
+            width: 60px;
+            height: 3px;
+            background-color: var(--color-primary);
+            border-radius: 2px;
+        }
+
+        /* Functions List - Grid-based */
+        .functions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .function-item {
+            background-color: #1a1a1a; /* Fundo sutil para cada item */
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid var(--color-border);
+            transition: border-color 0.3s, background-color 0.3s;
+            text-align: center;
+        }
+
+        .function-item:hover {
+            border-color: var(--color-primary);
+            background-color: #222222;
+        }
+
+        .function-item h3 {
+            color: var(--color-text);
+            font-size: 1.1em;
+            font-weight: 600;
+        }
+
+        /* Server Links */
+        .server-links {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background-color: var(--color-primary);
+            color: var(--color-secondary);
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: background-color 0.3s, transform 0.2s;
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 10px rgba(255, 0, 0, 0.3);
+        }
+
+        .btn:hover {
+            background-color: #ff3333;
+            transform: translateY(-2px);
+        }
+
+        .btn-developer {
+            background-color: transparent;
+            color: var(--color-primary);
+            border: 2px solid var(--color-primary);
+            box-shadow: none;
+        }
+
+        .btn-developer:hover {
+            background-color: var(--color-highlight);
+            color: #fff;
+        }
+
+        /* Developer Info */
+        .developer-info {
+            text-align: center;
+            padding: 20px;
+            background-color: #1a1a1a;
+            border-radius: 8px;
+            border: 1px solid var(--color-border);
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .developer-info p {
+            margin: 5px 0;
+            color: var(--color-text-light);
+        }
+
+        .developer-info strong {
+            color: var(--color-primary);
+            font-weight: 600;
+        }
+
+        /* FAQ Section */
+        .faq-item {
+            margin-bottom: 10px;
+            border-bottom: 1px solid var(--color-border);
+            padding-bottom: 10px;
+        }
+
+        .faq-question {
+            font-weight: 600;
+            color: var(--color-text);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            transition: color 0.2s;
+        }
+
+        .faq-question:hover {
+            color: var(--color-primary);
+        }
+
+        .faq-question::after {
+            content: '+';
+            font-size: 1.5em;
+            transition: transform 0.2s;
+        }
+
+        .faq-question.active::after {
+            content: '-';
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            margin-top: 5px;
+            padding: 10px 0 5px 0;
+            color: var(--color-text-light);
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out, padding 0.3s ease-out;
+        }
+
+        .faq-answer.active {
+            max-height: 200px; /* Valor suficiente para o conteúdo */
+            padding: 10px 0 15px 0;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            border-top: 1px solid var(--color-border);
+            font-size: 0.85em;
+            color: var(--color-text-light);
+        }
+
+        /* Modal Styling */
+        .modal {
+            display: none; /* Hidden by default */
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.8); /* Fundo escuro semi-transparente */
+            backdrop-filter: blur(5px);
+            padding-top: 60px;
+        }
+
+        .modal-content {
+            background-color: #1a1a1a;
+            margin: 15% auto; /* 15% do topo e centralizado */
+            padding: 30px;
+            border: 1px solid var(--color-primary);
+            width: 80%; /* Largura do modal */
+            max-width: 400px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(255, 0, 0, 0.5);
+            text-align: center;
+            animation: fadeIn 0.3s;
+        }
+
+        .modal-content h3 {
+            color: var(--color-primary);
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .modal-content p {
+            color: var(--color-text);
+            margin-bottom: 25px;
+        }
+
+        .modal-buttons {
+            display: flex;
+            justify-content: space-around;
+            gap: 10px;
+        }
+
+        .modal-buttons .btn {
+            flex-grow: 1;
+            padding: 10px 15px;
+            font-size: 0.9em;
+        }
+
+        .btn-secondary {
+            background-color: #333;
+            color: var(--color-text);
+            box-shadow: none;
+        }
+
+        .btn-secondary:hover {
+            background-color: #444;
+            transform: none;
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0; transform: translateY(-20px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+
+        /* Responsiveness */
+        @media (max-width: 600px) {
+            .content-wrapper {
+                padding: 0 15px;
+            }
+            h1 {
+                font-size: 2.5em;
+            }
+            h2 {
+                font-size: 1.8em;
+            }
+            .server-links {
+                flex-direction: column;
+            }
+            .modal-content {
+                width: 90%;
+                margin: 30% auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="content-wrapper">
+            <div class="logo-container">
+                <img src="https://i.imgur.com/PmTpvmr.png" alt="Cyans Tools Logo" class="logo">
+            </div>
+            <h1>Cyans Tools</h1>
+            <p class="status">Bot da Cyans Apps (atualmente em desenvolvimento)</p>
+        </div>
+    </header>
+
+    <div class="content-wrapper">
+        <section id="about">
+            <h2>Sobre o Bot</h2>
+            <p style="text-align: center; color: var(--color-text-light); max-width: 700px; margin: 0 auto;">O <strong>Cyans Tools</strong> é um bot multifuncional para Discord, desenvolvido para oferecer uma vasta gama de ferramentas de automação e gerenciamento. Ele está sendo construído pela Cyans Apps com foco em eficiência e segurança, utilizando a proteção da LND.</p>
+        </section>
+
+        <section id="functions">
+            <h2>Funcionalidades</h2>
+            <div class="functions-grid">
+                <div class="function-item"><h3>Clonar Servidor</h3></div>
+                <div class="function-item"><h3>Limpar Servidor</h3></div>
+                <div class="function-item"><h3>Extrair Mensagens</h3></div>
+                <div class="function-item"><h3>Enviar DMs</h3></div>
+                <div class="function-item"><h3>Ataque em Massa</h3></div>
+                <div class="function-item"><h3>Floodar Canais</h3></div>
+                <div class="function-item"><h3>Expulsar Todos</h3></div>
+                <div class="function-item"><h3>Banir Todos</h3></div>
+                <div class="function-item"><h3>Sair de Servidores</h3></div>
+                <div class="function-item"><h3>Remover Amigos</h3></div>
+                <div class="function-item"><h3>Limpar DMs</h3></div>
+                <div class="function-item"><h3>Fechar DMs</h3></div>
+                <div class="function-item"><h3>Criar Servidor c/IA</h3></div>
+                <div class="function-item"><h3>E-mails Temporários</h3></div>
+                <div class="function-item"><h3>Clonar Site</h3></div>
+                <div class="function-item"><h3>Free Fire</h3></div>
+            </div>
+        </section>
+
+        <section id="servers">
+            <h2>Servidores Oficiais</h2>
+            <p style="text-align: center; margin-bottom: 20px; color: var(--color-text-light);">O bot está disponível nos servidores da nossa comunidade e parceiros:</p>
+            <div class="server-links">
+                <!-- Botão Cyans Apps (Modal de Desenvolvimento) -->
+                <button class="btn btn-developer" onclick="openModal('cyansModal')">
+                    Cyans Apps (Developer)
+                </button>
+                <!-- Botão AX Vazamentos (Modal de Confirmação) -->
+                <button class="btn" onclick="openModal('axModal')">
+                    AX Vazamentos (Parceiro Oficial)
+                </button>
+            </div>
+        </section>
+
+        <section id="developer">
+            <h2>Desenvolvedor</h2>
+            <div class="developer-info">
+                <p><strong>Nome:</strong> Daniel Mota</p>
+                <p><strong>Usuário Discord:</strong> <code>dann/jesus_vai_voltar</code></p>
+            </div>
+        </section>
+
+        <section id="faq">
+            <h2>Dúvidas Frequentes (FAQ)</h2>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <span class="faq-question">Os comandos de spam e envio de DM em massa são permitidos?</span>
+                    <p class="faq-answer">Os comandos de spam, enviar DM em massa e outras funções de alto impacto só podem ser utilizados em servidores onde você tenha as devidas permissões e esteja em conformidade com os Termos de Serviço do Discord. O uso indevido é de total responsabilidade do usuário.</p>
+                </div>
+                <div class="faq-item">
+                    <span class="faq-question">Por que algumas funcionalidades não estão clicáveis ou disponíveis?</span>
+                    <p class="faq-answer">Os comandos que ainda não estão clicáveis ou disponíveis na documentação estão atualmente em desenvolvimento. A Cyans Apps está trabalhando para liberá-los o mais rápido possível, garantindo a qualidade e segurança.</p>
+                </div>
+                <div class="faq-item">
+                    <span class="faq-question">O software é seguro?</span>
+                    <p class="faq-answer">Sim, o software é seguro e protegido pela <strong>LND</strong> (Licença de Não Divulgação/Uso). A segurança e a privacidade dos usuários são prioridades no desenvolvimento do Cyans Tools.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="content-wrapper">
+            <p>&copy; 2025 Cyans Apps. Todos os direitos reservados. | Protegido pela LND.</p>
+        </div>
+    </footer>
+
+    <!-- Modais -->
+
+    <!-- Modal Cyans Apps (Desenvolvimento) -->
+    <div id="cyansModal" class="modal">
+        <div class="modal-content">
+            <h3>Em Desenvolvimento</h3>
+            <p>O servidor **Cyans Apps (Developer)** ainda está em desenvolvimento. Agradecemos o seu interesse e pedimos que aguarde novidades!</p>
+            <div class="modal-buttons">
+                <button class="btn btn-secondary" onclick="closeModal('cyansModal')">Entendi</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal AX Vazamentos (Confirmação de Redirecionamento) -->
+    <div id="axModal" class="modal">
+        <div class="modal-content">
+            <h3>Confirmação de Redirecionamento</h3>
+            <p>Deseja ser redirecionado ao servidor **AX Vazamentos (Parceiro Oficial)**?</p>
+            <div class="modal-buttons">
+                <button class="btn btn-secondary" onclick="closeModal('axModal')">Não, obrigado</button>
+                <button class="btn" onclick="redirectToAx()">Ir agora</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // JavaScript para funcionalidade de FAQ (mostrar/esconder respostas)
+        document.addEventListener('DOMContentLoaded', () => {
+            const questions = document.querySelectorAll('.faq-question');
+
+            questions.forEach(question => {
+                question.addEventListener('click', () => {
+                    const answer = question.nextElementSibling;
+                    const isActive = question.classList.contains('active');
+
+                    // Toggle active class on question and answer
+                    question.classList.toggle('active');
+                    answer.classList.toggle('active');
+                });
+            });
+        });
+
+        // Funções para Modais
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'block';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        function redirectToAx() {
+            closeModal('axModal');
+            window.open('https://discord.gg/Y3BpkMt356', '_blank');
+        }
+
+        // Fechar modal ao clicar fora
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
